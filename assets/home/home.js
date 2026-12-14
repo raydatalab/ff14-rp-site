@@ -83,7 +83,8 @@
     setTimeout(() => { slow = true; offer(); }, 5000);
     setTimeout(() => { slow = true; enterBtn.classList.add('show'); }, 9000);
     setTimeout(() => skip.classList.add('show'), 1200);
-    const entryBell = new Audio('assets/home/entry-bell-soft.wav');
+    // BPlayers, "door open close with bell.wav" (CC0): https://freesound.org/people/BPlayers/sounds/506817/
+    const entryBell = new Audio('assets/home/entry-door-bell.mp3');
     entryBell.preload = 'auto';
     enterBtn.onclick = () => {
       if (entered) return;

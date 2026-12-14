@@ -83,7 +83,7 @@
     setTimeout(() => { slow = true; offer(); }, 5000);
     setTimeout(() => { slow = true; enterBtn.classList.add('show'); }, 9000);
     setTimeout(() => skip.classList.add('show'), 1200);
-    const entryBell = new Audio('assets/home/entry-bell.wav');
+    const entryBell = new Audio('assets/home/entry-bell-soft.wav');
     entryBell.preload = 'auto';
     enterBtn.onclick = () => {
       if (entered) return;

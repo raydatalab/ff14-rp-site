@@ -83,7 +83,14 @@
     setTimeout(() => { slow = true; offer(); }, 5000);
     setTimeout(() => { slow = true; enterBtn.classList.add('show'); }, 9000);
     setTimeout(() => skip.classList.add('show'), 1200);
-    enterBtn.onclick = enter; skip.onclick = enter;
+    const entryBell = new Audio('assets/home/entry-bell.wav');
+    entryBell.preload = 'auto';
+    enterBtn.onclick = () => {
+      if (entered) return;
+      entryBell.play().catch(() => {});
+      enter();
+    };
+    skip.onclick = enter;
     intro.addEventListener('click', e => { if (enterBtn.classList.contains('show') && e.target === intro) enter(); });
     addEventListener('keydown', e => { if (!entered && e.key === 'Escape') enter(); });
   }

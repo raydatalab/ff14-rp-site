@@ -185,3 +185,7 @@ a { color: inherit; }
   .hint { bottom: calc(18px + var(--dock)); }
   .credit { bottom: calc(14px + var(--dock)); }
 }
+
+/* Use a compact square when the active staff count is an exact square. */
+.crowd.balanced-square { grid-template-columns: repeat(var(--square-cols), var(--cell)); --cell: clamp(22px, min(10.8vw, 6.8vh), 64px); }
+.faces.balanced-square { grid-template-columns: repeat(var(--square-cols), var(--fc)); --fc: clamp(26px, min(11vw, 7.1vh), 72px); }

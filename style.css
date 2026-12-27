@@ -10,7 +10,7 @@
   /* Subset of ZCOOL KuaiLe (OFL). Display only: wordmark, titles, cheki
      names, handwritten notes. Never body text. Missing file => fallback. */
   font-family: "FeiDisplay";
-  src: url("assets/fonts/feifei-display-subset.woff2") format("woff2");
+  src: url("assets/fonts/feifei-display-subset.woff2?v=20261227-glyphs") format("woff2");
   font-display: swap;
 }
 

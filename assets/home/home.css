@@ -1,5 +1,5 @@
 /* P2 首页预览：A 上半区（日夜合照）+ B 头像汇聚。P1 原型保留不动。 */
-@font-face { font-family: "Smiley"; src: url("../fonts/smiley-p2.woff2?v=20261205-home-v1") format("woff2"); font-display: swap; }
+@font-face { font-family: "Smiley"; src: url("../fonts/smiley-p2.woff2?v=20261227-glyphs") format("woff2"); font-display: swap; }
 @font-face { font-family: "NotoSerifLocal"; src: local("Noto Serif SC"), local("NotoSerifSC-VF"), local("Noto Serif SC Black"); font-weight: 200 900; }
 @font-face { font-family: "NotoSansLocal"; src: local("Noto Sans SC"), local("NotoSansSC-VF"); font-weight: 100 900; }
 :root {

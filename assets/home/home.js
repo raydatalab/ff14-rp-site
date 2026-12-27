@@ -10,8 +10,17 @@
   // 员工数据：预览用 P2_STAFF；正式站直接读 staff-data.js + 素材清单
   const S = window.P2_STAFF || (window.staffData || []).map(s => ({ name: s.name, index: s.index, face: ROOT + ((window.SITE_ASSETS && SITE_ASSETS.staff[s.image] || {}).face || s.image) }));
   const N = S.length;
-  const squareCols = Math.sqrt(N);
-  const balancedSquare = Number.isInteger(squareCols) && squareCols >= 5 && squareCols <= 8;
+  // Keep the grid compact at non-square roster counts and centre the final row.
+  const gridMedia = matchMedia("(max-width: 720px)");
+  const gridCols = () => Math.max(1, Math.min(gridMedia.matches ? 7 : 8, Math.ceil(Math.sqrt(N))));
+  const balanceGrid = (grid, gap) => {
+    const cols = gridCols(), rows = Math.ceil(N / cols);
+    grid.classList.add("balanced-grid");
+    grid.style.setProperty("--grid-cols", cols);
+    grid.style.setProperty("--grid-width-units", cols + Math.max(0, cols - 1) * gap);
+    grid.style.setProperty("--grid-height-units", rows + Math.max(0, rows - 1) * gap);
+    return cols;
+  };
 
   // ── 资源：进入按钮只等「朝」一张。遮罩和其余三张天空后台低优先级加载 ──
   // 档位：省流量/2G 直接用 960；否则按屏幕选 1600 或 2884；首图超过 1.5 秒，其余自动降到 960。
@@ -68,8 +77,7 @@
     let here = 0;
     const show = () => { count.textContent = here === N ? '全员到齐！' : `${here} / ${N}`; };
     show();
-    const cols = balancedSquare ? squareCols : 8;
-    if (balancedSquare) { crowd.classList.add('balanced-square'); crowd.style.setProperty('--square-cols', cols); }
+    const cols = balanceGrid(crowd, .18);
     S.forEach((s, i) => load(s.face, 'low').then(ok => {
       const b = slots[i];
       if (ok) b.style.backgroundImage = `url('${s.face}')`;
@@ -130,7 +138,11 @@
   $('wallSub').innerHTML = `店长 <s>拐骗</s> 收留了 ${N} 只肥肥`;
   $('wallTitle').innerHTML = `${N} 种<em>口味</em>`;
   const faces = $('faces'), wall = $('wall');
-  if (balancedSquare) { faces.classList.add('balanced-square'); faces.style.setProperty('--square-cols', squareCols); }
+  balanceGrid(faces, .16);
+  gridMedia.addEventListener('change', () => {
+    balanceGrid(faces, .16);
+    if (crowd.childElementCount) balanceGrid(crowd, .18);
+  });
   const rnd = (a, b) => a + Math.random() * (b - a);
   faces.innerHTML = S.map((s, i) => {
     const href = s.index ? `${ROOT}staff.html#staff-${s.index}` : '#';

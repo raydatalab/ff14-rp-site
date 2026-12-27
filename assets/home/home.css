@@ -187,6 +187,26 @@ a { color: inherit; }
   .credit { bottom: calc(14px + var(--dock)); }
 }
 
-/* Use a compact square when the active staff count is an exact square. */
-.crowd.balanced-square { grid-template-columns: repeat(var(--square-cols), var(--cell)); --cell: clamp(22px, min(10.8vw, 6.8vh), 64px); }
-.faces.balanced-square { grid-template-columns: repeat(var(--square-cols), var(--fc)); --fc: clamp(26px, min(11vw, 7.1vh), 72px); }
+/* Wrap around a fixed column count so a short final row stays centered.
+   Size each portrait by both available width and viewport height, and
+   reserve room for the wall title, tooltip, and fixed mobile dock. */
+.crowd.balanced-grid {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  --cell: min(64px, calc((100vw - 40px) / var(--grid-width-units)), calc((100svh - 220px) / var(--grid-height-units)));
+  width: calc(var(--cell) * var(--grid-width-units) + 1px);
+}
+.crowd.balanced-grid i { flex: 0 0 var(--cell); width: var(--cell); }
+.wall-in {
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-bottom: calc(40px + var(--dock, 0px));
+}
+.faces.balanced-grid {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  --wall-reserve: calc(clamp(70px, 10vh, 110px) + 40px + var(--dock, 0px) + clamp(60px, 8.4vw, 140px) * .9 + 28px + 30px);
+  --fc: min(72px, calc((100vw - 40px) / var(--grid-width-units)), calc((100svh - var(--wall-reserve)) / var(--grid-height-units)));
+  width: calc(var(--fc) * var(--grid-width-units) + 1px);
+}
+.faces.balanced-grid a { flex: 0 0 var(--fc); width: var(--fc); }
+@media (max-width: 720px) {
+  .crowd.balanced-grid { --cell: min(64px, calc((100vw - 40px) / var(--grid-width-units)), calc((100svh - 175px) / var(--grid-height-units))); }
+}

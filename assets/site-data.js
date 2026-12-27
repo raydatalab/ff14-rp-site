@@ -3,3 +3,6 @@ window.FEIFEI={"shop":{"name":"肥肥之家","tagline":"红茶川 23-19 · 拉�
 window.FEIFEI.media=id=>window.SITE_ASSETS.media[id];
 window.FEIFEI.staffAsset=(image,kind)=>window.SITE_ASSETS.staff[image]?.[kind]||image;
 window.FEIFEI.scenes.unshift({"id":"christmas-photo-recap","title":"圣诞合照","line":"灯火、相聚与热闹的小屋。","lead":"christmas-group","items":["christmas-group","christmas-friends","christmas-house"]});
+window.FEIFEI.events.unshift({"id":"2026-christmas","title":"肥肥圣诞","subtitle":"平安夜送温暖","theme":"圣诞","date":"2026-12-24","time":"19:30–22:00","dateKind":"printed","place":"红茶川 · 海都 · 智慧树附近","blurb":"纯公益送礼活动，圣诞老人派发小礼物，特色摊位互动。","posters":["christmas-2026-poster"],"photos":["christmas-group","christmas-friends","christmas-house"],"tape":"#BFE0C4"});
+Object.assign(window.FEIFEI.scenes.find(s=>s.id==='christmas-photo-recap'),{"line":"2026·12·24 平安夜送温暖，灯火、相聚与热闹的小屋。","eventId":"2026-christmas"});
+window.FEIFEI.eventSeries=[{"id":"christmas-warmth","title":"肥肥圣诞","subtitle":"每年的平安夜","description":"每年圣诞，店员与朋友们花时间筹备摊位、礼物和抽奖，为路过的冒险者送上一份温暖。这个纯公益活动不收取费用。这里保留每年的活动海报与现场照片。","eventIds":["2025-christmas","2026-christmas"]}];
